@@ -92,7 +92,25 @@
 
 
 /* =========================================
-   PRÉ-VISUALIZAÇÃO DO DWG
+   CARD PDF
+========================================= */
+
+.card-material-pdf {
+    /* Mantém o mesmo padrão visual dos cards DWG. */
+}
+
+.visualizacao-pdf {
+    background-color: #ffffff;
+}
+
+.visualizacao-pdf img {
+    object-fit: contain;
+    background-color: #ffffff;
+}
+
+
+/* =========================================
+   PRÉ-VISUALIZAÇÃO DOS ARQUIVOS
 ========================================= */
 
 .visualizacao-material {
@@ -396,7 +414,7 @@
 
 
 /* =========================================
-   MODAL AUTODESK VIEWER
+   MODAL DOS VISUALIZADORES
 ========================================= */
 
 .modal-visualizador {
@@ -510,7 +528,7 @@
 }
 
 
-/* Área do Viewer */
+/* Área do Autodesk Viewer */
 
 .autodesk-viewer {
     position: relative;
@@ -521,6 +539,29 @@
     width: 100%;
 
     background-color: #f2f2f2;
+}
+
+
+/* Visualizador de PDF */
+
+.pdf-viewer {
+    display: block;
+
+    flex: 1;
+
+    width: 100%;
+    min-height: 0;
+
+    border: none;
+
+    background-color: #ffffff;
+}
+
+
+/* Garantir que elementos ocultos não apareçam */
+
+[hidden] {
+    display: none !important;
 }
 
 
@@ -648,6 +689,10 @@ body.modal-aberto {
 
     .visualizador-rodape {
         padding: 10px;
+    }
+
+    .pdf-viewer {
+        min-height: 0;
     }
 
 }

@@ -90,7 +90,11 @@
                     <li><a href="index.html">Início</a></li>
                     <li><a href="sobre.html">Sobre</a></li>
                     <li><a href="diretrizes.html">Diretrizes</a></li>
-                    <li><a href="biblioteca.html" aria-current="page">Biblioteca</a></li>
+                    <li>
+                        <a href="biblioteca.html" aria-current="page">
+                            Biblioteca
+                        </a>
+                    </li>
                 </ul>
             </nav>
 
@@ -126,24 +130,32 @@
 
         </section>
 
-        <!-- PROJETOS TÉCNICOS -->
+        <!-- LISTA DE MATERIAIS -->
         <section
             class="lista-materiais"
-            aria-label="Projetos técnicos da biblioteca"
+            aria-label="Materiais da biblioteca"
         >
 
+            <!--
+                O JavaScript cria automaticamente:
+                1. O card do PDF.
+                2. Os cards dos projetos DWG.
+
+                Não adicionar cards manualmente aqui.
+            -->
             <div class="biblioteca-lista" id="biblioteca-lista">
 
                 <div class="biblioteca-carregando" role="status">
                     <span class="indicador-carregamento"></span>
-                    <p>Carregando projetos técnicos...</p>
+                    <p>Carregando materiais da biblioteca...</p>
                 </div>
 
             </div>
 
             <noscript>
                 <p class="mensagem-erro">
-                    Ative o JavaScript para visualizar os projetos da biblioteca.
+                    Ative o JavaScript para visualizar os projetos
+                    da biblioteca.
                 </p>
             </noscript>
 
@@ -151,7 +163,7 @@
 
     </main>
 
-    <!-- MODAL DO AUTODESK VIEWER -->
+    <!-- MODAL DOS VISUALIZADORES -->
     <div
         class="modal-visualizador"
         id="modal-visualizador"
@@ -165,9 +177,11 @@
             aria-labelledby="modal-titulo"
         >
 
+            <!-- Cabeçalho do modal -->
             <div class="modal-visualizador-cabecalho">
 
                 <div class="modal-titulo-grupo">
+
                     <span class="biblioteca-etiqueta">
                         VISUALIZAÇÃO TÉCNICA
                     </span>
@@ -175,6 +189,7 @@
                     <h2 id="modal-titulo">
                         Projeto
                     </h2>
+
                 </div>
 
                 <button
@@ -183,6 +198,7 @@
                     id="fechar-visualizador"
                     aria-label="Fechar visualização"
                 >
+
                     <svg
                         viewBox="0 0 24 24"
                         fill="none"
@@ -194,20 +210,32 @@
                         <path d="M18 6 6 18"/>
                         <path d="M6 6l12 12"/>
                     </svg>
+
                 </button>
 
             </div>
 
+            <!-- Autodesk Viewer: projetos DWG -->
             <div
                 id="autodesk-viewer"
                 class="autodesk-viewer"
                 aria-label="Visualizador interativo do projeto"
             ></div>
 
+            <!-- Visualizador de PDF -->
+            <iframe
+                id="pdf-viewer"
+                class="pdf-viewer"
+                title="Checklist de Acessibilidade em Praças Públicas"
+                src="about:blank"
+                hidden
+            ></iframe>
+
+            <!-- Rodapé do modal -->
             <div class="visualizador-rodape">
                 <p>
                     Utilize as ferramentas do visualizador para explorar
-                    o desenho técnico.
+                    o documento ou desenho técnico.
                 </p>
             </div>
 
@@ -217,12 +245,14 @@
 
     <!-- RODAPÉ -->
     <footer class="rodape">
+
         <div class="container">
 
             <div class="rodape-conteudo">
 
                 <!-- Informações do projeto -->
                 <div class="rodape-sobre">
+
                     <h2>Praça para Todos</h2>
 
                     <p>
@@ -230,6 +260,7 @@
                         conhecimento para transformar os
                         espaços públicos.
                     </p>
+
                 </div>
 
                 <!-- Navegação -->
@@ -237,6 +268,7 @@
                     class="rodape-navegacao"
                     aria-label="Navegação do rodapé"
                 >
+
                     <h3>Navegação</h3>
 
                     <ul>
@@ -245,10 +277,12 @@
                         <li><a href="diretrizes.html">Diretrizes</a></li>
                         <li><a href="biblioteca.html">Biblioteca</a></li>
                     </ul>
+
                 </nav>
 
                 <!-- Informações institucionais -->
                 <div class="rodape-institucional">
+
                     <h3>Projeto de extensão</h3>
 
                     <p>
@@ -256,6 +290,7 @@
                         acessibilidade e à inclusão
                         nos espaços públicos.
                     </p>
+
                 </div>
 
             </div>
@@ -266,6 +301,7 @@
                     class="rodape-legal"
                     aria-label="Privacidade e condições de uso"
                 >
+
                     <li>
                         <a href="privacidade.html">
                             Privacidade (minuta)
@@ -286,6 +322,7 @@
                             Preferências de privacidade
                         </a>
                     </li>
+
                 </ul>
 
                 <p>
@@ -295,6 +332,7 @@
             </div>
 
         </div>
+
     </footer>
 
     <!-- SCRIPTS GLOBAIS -->
@@ -305,7 +343,7 @@
     <!-- Autodesk Viewer SDK -->
     <script src="https://developer.api.autodesk.com/modelderivative/v2/viewers/7.*/viewer3D.min.js"></script>
 
-    <!-- Biblioteca -->
+    <!-- Biblioteca PDF e DWG -->
     <script src="js/biblioteca.js" defer></script>
 
 </body>
